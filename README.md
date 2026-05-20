@@ -22,6 +22,9 @@ Run these commands from the repo root.
 # SHOW: uv gives everyone the same project workflow without activating a venv by hand.
 uv --version
 make setup
+
+# SHOW: pre-commit installs the same local guardrails into git.
+make hooks
 ```
 
 ```bash
@@ -48,6 +51,9 @@ make lint
 uv run ruff format --check .
 make test
 make train
+
+# SHOW: pre-commit runs the repeatable local checks in one command.
+make pre-commit
 ```
 
 ```bash
@@ -75,6 +81,7 @@ By the end of the demo, participants should be able to:
 - Run project commands with `uv run` without manually activating a virtual environment.
 - Use `ruff check` for linting, import sorting, and modernization checks.
 - Use `ruff check --fix` and `ruff format` to reduce review noise.
+- Install and run pre-commit hooks for the same local checks before commits.
 - Repeat the same checks locally and in GitHub Actions.
 
 ## Run It Again Later
@@ -85,6 +92,7 @@ From a fresh clone:
 git clone <your-repo-url>
 cd dev-tooling
 make setup
+make hooks
 make test
 make train
 make lint      # expected to fail before the Ruff cleanup step
@@ -92,17 +100,23 @@ make fix
 make format
 make lint
 uv run ruff format --check .
+make pre-commit
 ```
 
 The GitHub Actions workflow runs the same core checks:
 
 - `uv sync --locked`
-- `uv run pytest`
-- `uv run ruff check .`
-- `uv run ruff format --check .`
+- `uv run pre-commit run --all-files`
 
-Because this training repo starts with deliberate Ruff findings, the CI quality steps are
-expected to fail until the demo cleanup commands have been run and committed.
+The pre-commit hook suite runs:
+
+- `uv lock --check`
+- `uv run pytest`
+- `uv run ruff check`
+- `uv run ruff format --check`
+
+Because this training repo starts with deliberate Ruff findings, the pre-commit and CI quality
+steps are expected to fail until the demo cleanup commands have been run and committed.
 
 ## Troubleshooting uv Installation
 

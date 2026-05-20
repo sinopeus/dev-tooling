@@ -1,7 +1,10 @@
-.PHONY: setup test lint format fix train
+.PHONY: setup hooks test lint format fix pre-commit train
 
 setup:
 	uv sync
+
+hooks:
+	uv run pre-commit install
 
 test:
 	uv run pytest
@@ -14,6 +17,9 @@ format:
 
 fix:
 	uv run ruff check . --fix
+
+pre-commit:
+	uv run pre-commit run --all-files
 
 train:
 	uv run python -m churn_demo.train
